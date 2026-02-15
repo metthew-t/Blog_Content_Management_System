@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: blog-cms
+    runtime: docker
+    plan: free
+    envVars:
+      - key: DB_URL
+        value: "jdbc:h2:/etc/blog_cms/data/blogdb;AUTO_SERVER=TRUE"
+      - key: DB_USER
+        value: sa
+      - key: DB_PASSWORD
+        value: ""
+    disk:
+      name: blog-data
+      mountPath: /etc/blog_cms/data
+      sizeGB: 1
